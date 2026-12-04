@@ -2,6 +2,8 @@
 
 Compute a 24-bit OpenPGP checksum in one call or across successive chunks. This Kamotsu source library ports the byte-oriented API of Sebastian Gesemann’s Rust crate `crc24` 0.1.6. The implementation, including the lookup tables, is Makoto. It has no runtime dependencies or capability grants. [Rust crate](https://crates.io/crates/crc24/0.1.6) · [OpenPGP checksum specification](https://www.rfc-editor.org/rfc/rfc4880#section-6.1)
 
+For 4,096-byte messages, the Makoto port ran **4.5× faster** than the Rust crate on both AMD EPYC and Intel Xeon. A 1 MiB stream ran **4.49× faster on AMD and 4.03× faster on Intel** when split into 65,535-byte writes. Tiny inputs varied by CPU. [Benchmark results](benchmark/RESULTS.md)
+
 ## Use
 
 Clone the tagged package alongside your application.
@@ -29,7 +31,7 @@ fn main() -> u8 {
 }
 ```
 
-The checksum of the nine ASCII digits is `0x21cf02`. The empty input yields `0xb704ce`.
+The checksum of the nine ASCII digits is `0x21cf02`. The empty input yields `0xb704ce`. Makoto 0.1 allows up to 65,535 bytes in each slice. To process a longer message, feed successive slices to `update` and carry the returned state forward.
 
 | Rust 0.1.6 | Makoto |
 | --- | --- |
@@ -52,7 +54,20 @@ python3 benchmark/compare.py --check-only
 python3 benchmark/compare.py
 ```
 
-The differential test compares the compiled Makoto functions with both the pinned Rust crate and a separate bit-at-a-time implementation. It covers every one- and two-byte message, split writes, custom seeds, unaligned buffers, all block tails and larger patterned inputs. The benchmark uses the same preallocated messages and a common timing harness. [Benchmark driver](benchmark/compare.py)
+The differential test compares the compiled Makoto functions with both the pinned Rust crate and a separate bit-at-a-time implementation. It covers every one- and two-byte message, split writes, custom seeds, unaligned buffers, all block tails and larger patterned inputs. The benchmark uses the same preallocated messages and a common timing harness. [Full results and raw samples](benchmark/RESULTS.md) · [Benchmark driver](benchmark/compare.py)
+
+## Verify the release
+
+The v0.1.0 release includes the portable Kamotsu Core artifact, its Ofuda certificate, the matching lock and the replay evidence. To verify the download, use the tagged source checkout and the ARM64 macOS Kamotsu 0.1.0 distribution with Lean 4.30.0. Run these commands from the checkout.
+
+```sh
+mkdir -p target/download target/verify
+gh release download v0.1.0 --repo takemiyamakoto/makoto-crc24 --pattern 'crc24-0.1.0-kamotsu.tar.gz' --dir target/download
+tar -xzf target/download/crc24-0.1.0-kamotsu.tar.gz -C target/verify
+kamotsu verify target/verify/crc24.ofuda target/verify/crc24
+```
+
+Replay checks the generated safety and contract obligations, including bounds, loop progress, seed normalization and the empty-input result. General agreement with Rust’s OpenPGP checksum is exercised by the differential suite. The release workflow also rebuilds from the lock and compares the Core artifact byte for byte. [Verification workflow](.github/workflows/release-check.yml)
 
 ## License
 
