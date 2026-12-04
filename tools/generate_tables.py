@@ -27,28 +27,28 @@ def generate():
     for _ in range(8):
         entries = [advance_zero_byte(state) for state in entries]
         positions.append(entries)
-    # Eight byte positions and the seeded one-byte row share one table.
-    # Lanes 2 and 3 include the initial remainder advanced by 3 and 4 bytes.
-    # Longer messages remove those contributions when reading the same lanes.
+    # Pre-fold the OpenPGP seed into the lowest four position rows. The
+    # correction in row k equals C(k + 1) XOR C(k), with C(0) omitted.
+    # Consequently the XOR of rows 0..n-1 includes exactly C(n).
     state = 0xb704ce
+    previous = 0
     corrections = []
     for length in range(1, 9):
         state = advance_zero_byte(state)
-        corrections.append(state if length in (3, 4) else 0)
-    lines += ["", "fn low_table(index: u16) -> u32 {", "    let table: [u32; 2304] = ["]
+        corrections.append(state ^ previous if length <= 4 else 0)
+        previous = state
+    lines += ["", "fn low_table(index: u16) -> u32 {", "    let table: [u32; 2048] = ["]
     for lane, correction in enumerate(corrections):
         lines.extend(f"        0x{(value ^ correction) << 8:08x}," for value in positions[lane])
-    lines.extend(f"        0x{advance_zero_byte(0xb704ce ^ (byte << 16)) << 8:08x}," for byte in range(256))
-    lines += ["    ];", "    table[(index % 2304) as usize]", "}"]
+    lines += ["    ];", "    table[(index % 2048) as usize]", "}"]
     for lane, correction in enumerate(corrections):
         offset = lane * 256
         index = f"(byte as u16) + {offset}" if offset else "byte as u16"
         lookup = f"low_table({index})"
         if correction:
-            lines += ["", f"fn seeded{lane + 1}(byte: u8) -> u32 {{", f"    {lookup}", "}"]
-            lookup = f"seeded{lane + 1}(byte) ^ 0x{correction << 8:08x}"
+            lines += ["", f"fn seeded{lane}(byte: u8) -> u32 {{", f"    {lookup}", "}"]
+            lookup = f"seeded{lane}(byte) ^ 0x{correction << 8:08x}"
         lines += ["", f"fn slice{lane}(byte: u8) -> u32 {{", f"    {lookup}", "}"]
-    lines += ["", "fn first_byte(byte: u8) -> u32 {", "    low_table((byte as u16) + 2048)", "}"]
     return "\n".join([*lines, END])
 
 
