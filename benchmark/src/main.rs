@@ -49,6 +49,8 @@ fn reference(seed: u32, data: &[u8]) -> u32 {
 }
 
 const INITIAL: u32 = 0xb704ce;
+// Makoto 0.1 can borrow at most 65,535 elements in one slice.
+const MAX_SLICE: usize = 65535;
 
 fn random_bytes(n: usize) -> Vec<u8> {
     let mut state = 0x2a508ae14df119a3_u64;
@@ -63,6 +65,7 @@ fn random_bytes(n: usize) -> Vec<u8> {
 }
 
 fn check_raw(data: &[u8]) {
+    assert!(data.len() <= MAX_SLICE);
     let expected = reference(INITIAL, data) as u64;
     assert_eq!(run(rust_hash, 0, data, 0), expected);
     assert_eq!(
@@ -74,6 +77,7 @@ fn check_raw(data: &[u8]) {
 }
 
 fn check_split(seed: u32, data: &[u8], split: usize) {
+    assert!(split <= MAX_SLICE && data.len() - split <= MAX_SLICE);
     let mut h = Crc24Hasher::init(seed);
     let mut state = unsafe { port_init(seed) };
     for chunk in [&data[..split], &[][..], &data[split..]] {
@@ -182,13 +186,20 @@ fn benchmark(samples: usize, mib: usize) {
         "mode,bytes,chunk,pair,first,calls,makoto_wall_ns,rust_wall_ns,makoto_cpu_ns,rust_cpu_ns,checksum"
     );
     let raw = [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 16, 31, 64, 256, 1024, 4096, 65535, 1048576,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 15, 16, 31, 64, 256, 1024, 4096, MAX_SLICE,
     ];
-    let cases =
-        raw.map(|size| (size, 0))
-            .into_iter()
-            .chain([(65535, 64), (65535, 1024), (65535, 4096)]);
+    let cases = raw.map(|size| (size, 0)).into_iter().chain([
+        (MAX_SLICE, 64),
+        (MAX_SLICE, 1024),
+        (MAX_SLICE, 4096),
+        (1048576, MAX_SLICE),
+    ]);
     for (size, chunk) in cases {
+        assert!(if chunk == 0 {
+            size <= MAX_SLICE
+        } else {
+            chunk <= MAX_SLICE
+        });
         let (mode, m, r): (_, Operation, Operation) = if chunk == 0 {
             ("raw", port_hash, rust_hash)
         } else {
