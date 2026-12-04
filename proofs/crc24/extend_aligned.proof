@@ -2,37 +2,37 @@
 -- The 65535-byte slice length bound keeps each index increment in usize.
 -- The optional four-byte block either advances past its last byte or keeps the index.
 
--- @goal crc24::update#s7.invariant_preserved.1 sha256:20b0482efed1d92ac223da1c7148b696529135ae970ad0bea3e2c186d9af6f3a
+-- @goal crc24::extend_aligned#s6.invariant_preserved.1 sha256:1e38e7f76c80af3cfa0ec7ef654b1acdd1ff2cb9b2e377008198a72a239fc2be
 have advance : ∀ (i n last next : Int), last = i + 7 → last < n → next = i + 8 → next ≤ n := by
   intros; omega
 intros
 expose_names
-exact advance x1_i _ _ _ (h114.trans h112) h116 (by rw [h129, h127, h125])
+exact advance x1_i _ _ _ (h113.trans h111) h115 (by rw [h128, h126, h124])
 
--- @goal crc24::update#s52.overflow.1 sha256:4c1c348d30cfc8c21e1a8cb63d46ea11596b9e8a51e80a933def30b7ec63f6e8
+-- @goal crc24::extend_aligned#s52.overflow.1 sha256:3718bef68bdcee50782325392504cc9e1b459b826db67808a7e28c301e7a37f9
 have offset : ∀ (i n : Int), 0 ≤ i → i ≤ n → n ≤ 65535 → 0 ≤ i + 7 ∧ i + 7 ≤ 18446744073709551615 := by
   intros; omega
 intros
 expose_names
-exact offset _ _ h15.1 h16 h2.2.1
+exact offset _ _ h12.1 h13 h2.2.1
 
--- @goal crc24::update#s59.overflow.1 sha256:f919cfdb8f833fd8b2356b57d1f4850552594a13ee4d14e7c89779a198c5370c
+-- @goal crc24::extend_aligned#s59.overflow.1 sha256:98984202c580cbc26906079f4183e08ec24fbb6879d50531694dda21542bec45
 have advance : ∀ (i n : Int), 0 ≤ i → i ≤ n → n ≤ 65535 → 0 ≤ i + 8 ∧ i + 8 ≤ 18446744073709551615 := by
   intros; omega
 intros
 expose_names
-rw [h125]
-exact advance _ _ h15.1 h16 h2.2.1
+rw [h124]
+exact advance _ _ h12.1 h13 h2.2.1
 
--- @goal crc24::update#s95.invariant_entry.1 sha256:7c8e582c903687b876000fbc777c7de0a32105d53b148a8ff22c28d2cd815130
+-- @goal crc24::extend_aligned#s96.invariant_entry.1 sha256:add8fbb513c11498d8b77a3b6a029b3123e526d3e959f75be12c0bfd5b45a34e
 have advance : ∀ (i n last : Int), last = i + 3 → last < n → i + 4 ≤ n := by
   intros; omega
 intros
 expose_names
 cases four : t53_0 with
 | false =>
-  rw [h96 four]
-  exact h16
+  rw [h95 four]
+  exact h13
 | true =>
-  rw [h95 four, h91 four, h89 four, h87 four]
-  exact advance _ _ _ ((h76 four).trans (h74 four)) (h78 four)
+  rw [h94 four, h90 four, h88 four, h86 four]
+  exact advance _ _ _ ((h75 four).trans (h73 four)) (h77 four)

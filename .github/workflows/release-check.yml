@@ -39,7 +39,9 @@ jobs:
           git archive HEAD | tar -xf - -C "$RUNNER_TEMP/crc24"
           cd "$RUNNER_TEMP/crc24"
           kamotsu build --release
+          cp target/release/crc24 "$RUNNER_TEMP/first-build.core"
           kamotsu build --release --locked
+          cmp "$RUNNER_TEMP/first-build.core" target/release/crc24
           kamotsu verify target/release/crc24.ofuda target/release/crc24
           version=$(jq -er '.package.version' target/release/crc24.ofuda)
           archive="crc24-$version-kamotsu.tar.gz"

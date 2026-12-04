@@ -1,6 +1,5 @@
 -- The direct fold is reached only after testing for an empty slice.
-
--- @goal crc24::hash_raw#s143.postcondition.2 sha256:1af276f498e822cb2e8f8c060ec8aa2c90e2addff1ed0622e1c60bdb78106843
+-- @goal crc24::raw_aligned#s137.postcondition.1 sha256:277fb3d4c56003197342d711c83deaf046826717962930f4d9b042d25b867cda
 intros
 expose_names
 have empty : Makoto.Seq.len x0_input = 0 := by assumption
