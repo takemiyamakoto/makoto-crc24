@@ -4,30 +4,36 @@ permissions:
   contents: read
 jobs:
   compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [1, 2, 3, 4]
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Install Kamotsu 0.1.0
+      - name: Build the pinned Makoto compiler
         working-directory: ${{ runner.temp }}
+        env:
+          REV: 7e2905821f6af0ba46633fea22c5ebf2e22b13fa4cef04b62c4cbd1e562bfb49
         run: |
-          archive=makoto-x86_64-unknown-linux-musl.tar.gz
-          curl --fail --silent --show-error --location --retry 3 \
-            "https://makoto-lang-org.vercel.app/dist/v0.1.0/$archive" -o "$archive"
-          echo "e5dd11dd58de925d131b16aa2b157b0b38df7ac31963fc86c78cc59961a3468b  $archive" | sha256sum -c -
+          curl -fsSL --retry 3 "https://codeload.github.com/takemiyamakoto/makoto/tar.gz/$REV" -o makoto.tar.gz
+          echo "4b84670afc1cac4334abc0710be994598ed31fca3ee7ae06304bd80d93d5a06f  makoto.tar.gz" | sha256sum -c -
           mkdir makoto
-          tar -xzf "$archive" -C makoto
-          echo "$PWD/makoto/bin" >> "$GITHUB_PATH"
+          tar -xzf makoto.tar.gz --strip-components=1 -C makoto
+          cd makoto
+          cargo build --locked --release -p makotoc -p kamotsu
+          echo "$PWD/target/release" >> "$GITHUB_PATH"
       - name: Test and measure
         run: |
           kamotsu fmt --check
           python3 tools/generate_tables.py --check
-          python3 benchmark/compare.py
+          python3 benchmark/compare.py --samples 32
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: linux-x86_64-samples
+          name: linux-x86_64-samples-${{ matrix.slot }}
           path: target/benchmark/
           if-no-files-found: warn
