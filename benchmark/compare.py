@@ -78,7 +78,7 @@ def main():
         data = output(binary, str(args.samples), str(args.mib))
         load_end = os.getloadavg()
         (args.out / "samples.csv").write_text(data)
-        specs = {"kamotsu": output(kamotsu, "--version").strip(), "makotoc": output(compiler, "--version").strip(),
+        specs = {"kamotsu": output(kamotsu, "--version").strip(),
                  "makotoc_sha256": digest(compiler),
                  "generated_c_sha256": digest(c_source), "rustc": output("rustc", "-vV").strip(),
                  "clang": output(cc, "--version").strip(), "c_flags": flags,
