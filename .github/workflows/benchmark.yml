@@ -9,7 +9,7 @@ jobs:
       matrix:
         slot: [1, 2, 3, 4]
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -17,23 +17,55 @@ jobs:
       - name: Build the pinned Makoto compiler
         working-directory: ${{ runner.temp }}
         env:
-          REV: 7e2905821f6af0ba46633fea22c5ebf2e22b13fa4cef04b62c4cbd1e562bfb49
+          REV: ac7156fb1e8f80d716e2ca5cac5ee4b8f2660b4555659c154eca5c96e9069fb1
         run: |
           curl -fsSL --retry 3 "https://codeload.github.com/takemiyamakoto/makoto/tar.gz/$REV" -o makoto.tar.gz
-          echo "4b84670afc1cac4334abc0710be994598ed31fca3ee7ae06304bd80d93d5a06f  makoto.tar.gz" | sha256sum -c -
+          echo "69000fdcd40731d94e550a17131dba7d8df31a7188f7c4538b0280bd7be3e626  makoto.tar.gz" | sha256sum -c -
           mkdir makoto
           tar -xzf makoto.tar.gz --strip-components=1 -C makoto
           cd makoto
           cargo build --locked --release -p makotoc -p kamotsu
           echo "$PWD/target/release" >> "$GITHUB_PATH"
-      - name: Test and measure
+      - name: Check package and benchmark gate
+        id: prepare
         run: |
           kamotsu fmt --check
           python3 tools/generate_tables.py --check
-          python3 benchmark/compare.py --samples 32
+          python3 -m unittest discover -s benchmark -p test_compare.py
+      - name: Clang comparison with historical gates
+        env:
+          CC: clang
+        run: python3 benchmark/compare.py --samples 32 --gate-policy historical --out target/benchmark/clang
+      - name: GCC comparison with historical gates
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        env:
+          CC: gcc
+        run: python3 benchmark/compare.py --samples 32 --gate-policy historical --out target/benchmark/gcc
+      - name: Report both comparisons
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        shell: bash
+        run: |
+          for compiler in clang gcc; do
+            directory="target/benchmark/$compiler"
+            echo "### $compiler" >> "$GITHUB_STEP_SUMMARY"
+            if [[ -f "$directory/summary.csv" ]]; then
+              echo >> "$GITHUB_STEP_SUMMARY"
+              jq -r '"\(.cpu) · \(.gate_policy) gate · \(.samples) pairs per workload"' "$directory/environment.json" >> "$GITHUB_STEP_SUMMARY"
+              echo >> "$GITHUB_STEP_SUMMARY"
+              awk -F, '
+                NR == 1 { print "| Mode | Bytes | Chunk | Elapsed | Thread CPU | Elapsed wins | Gate |"
+                          print "|---|---:|---:|---:|---:|---:|---|" }
+                NR > 1 { sub(/\r$/, "", $8)
+                         printf "| %s | %s | %s | %.3fx | %.3fx | %s/%s | %s |\n", $1, $2, $3, $4, $5, $6, $7, $8 }
+              ' "$directory/summary.csv" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "No complete timing summary. See the comparison step log." >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo >> "$GITHUB_STEP_SUMMARY"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: linux-x86_64-samples-${{ matrix.slot }}
           path: target/benchmark/
-          if-no-files-found: warn
+          if-no-files-found: error
