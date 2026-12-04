@@ -1,0 +1,7 @@
+-- Every byte of the OpenPGP check string fits in u8.
+-- @goal crc24::@example11#d.example.1 sha256:db07259f2daa52ab25e6258138e8fc4a8f7d35388b462fd77f9e31652994f6c1
+refine ⟨⟨by decide, by decide, ?_⟩, by decide⟩
+intro i lower upper
+change i < 9 at upper
+have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 := by omega
+rcases cases with h | h | h | h | h | h | h | h | h <;> subst i <;> decide

@@ -1,0 +1,38 @@
+-- The eight-byte block advances the index past its last valid byte.
+-- The 65535-byte slice length bound keeps each index increment in usize.
+-- The optional four-byte block either advances past its last byte or keeps the index.
+
+-- @goal crc24::update#s7.invariant_preserved.1 sha256:20b0482efed1d92ac223da1c7148b696529135ae970ad0bea3e2c186d9af6f3a
+have advance : ∀ (i n last next : Int), last = i + 7 → last < n → next = i + 8 → next ≤ n := by
+  intros; omega
+intros
+expose_names
+exact advance x1_i _ _ _ (h114.trans h112) h116 (by rw [h129, h127, h125])
+
+-- @goal crc24::update#s52.overflow.1 sha256:4c1c348d30cfc8c21e1a8cb63d46ea11596b9e8a51e80a933def30b7ec63f6e8
+have offset : ∀ (i n : Int), 0 ≤ i → i ≤ n → n ≤ 65535 → 0 ≤ i + 7 ∧ i + 7 ≤ 18446744073709551615 := by
+  intros; omega
+intros
+expose_names
+exact offset _ _ h15.1 h16 h2.2.1
+
+-- @goal crc24::update#s59.overflow.1 sha256:f919cfdb8f833fd8b2356b57d1f4850552594a13ee4d14e7c89779a198c5370c
+have advance : ∀ (i n : Int), 0 ≤ i → i ≤ n → n ≤ 65535 → 0 ≤ i + 8 ∧ i + 8 ≤ 18446744073709551615 := by
+  intros; omega
+intros
+expose_names
+rw [h125]
+exact advance _ _ h15.1 h16 h2.2.1
+
+-- @goal crc24::update#s95.invariant_entry.1 sha256:7c8e582c903687b876000fbc777c7de0a32105d53b148a8ff22c28d2cd815130
+have advance : ∀ (i n last : Int), last = i + 3 → last < n → i + 4 ≤ n := by
+  intros; omega
+intros
+expose_names
+cases four : t53_0 with
+| false =>
+  rw [h96 four]
+  exact h16
+| true =>
+  rw [h95 four, h91 four, h89 four, h87 four]
+  exact advance _ _ _ ((h76 four).trans (h74 four)) (h78 four)
