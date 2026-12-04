@@ -28,6 +28,11 @@ def generate():
         lines += ["", f"fn slice{lane}(byte: u8) -> u32 {{", "    let table: [u32; 256] = ["]
         lines.extend(f"        0x{value:06x}," for value in entries)
         lines += ["    ];", "    table[byte as usize]", "}"]
+    # Folding the initial state directly into the table avoids a serial XOR
+    # on a single-byte message. Two-byte messages reuse this same table.
+    lines += ["", "fn first_byte(byte: u8) -> u32 {", "    let table: [u32; 256] = ["]
+    lines.extend(f"        0x{advance_zero_byte(0xb704ce ^ (byte << 16)):06x}," for byte in range(256))
+    lines += ["    ];", "    table[byte as usize]", "}"]
     return "\n".join([*lines, END])
 
 

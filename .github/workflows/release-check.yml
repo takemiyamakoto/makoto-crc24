@@ -1,0 +1,47 @@
+name: Verify the Kamotsu release
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      ELAN_HOME: ${{ github.workspace }}/target/elan
+      SANIWA_PRODUCER_SECONDS: 900
+      KAMOTSU_JOBS: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned ARM64 tools
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -eu
+          test "$(uname -m)" = arm64
+          archive=makoto-aarch64-apple-darwin.tar.gz
+          curl -fsSL --retry 3 "https://makoto-lang-org.vercel.app/dist/v0.1.0/$archive" -o "$archive"
+          echo "f6668b3ba9d4ea43cc4a7de6f24bc7a9b3ddffc754c4a556409575cb66c93bd2  $archive" | shasum -a 256 -c -
+          mkdir makoto
+          tar -xzf "$archive" -C makoto
+          echo "$PWD/makoto/bin" >> "$GITHUB_PATH"
+          lean=lean-4.30.0-darwin_aarch64.tar.zst
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.30.0/$lean" -o "$lean"
+          echo "072dca4a38fbc0d3cedb96fea886cc243b424f2bd16247596200b9a9ab93f0f5  $lean" | shasum -a 256 -c -
+          lean_dir="$ELAN_HOME/toolchains/leanprover--lean4---v4.30.0"
+          mkdir -p "$lean_dir"
+          zstd -dc "$lean" | tar -xf - --strip-components 1 -C "$lean_dir"
+          echo "$lean_dir/bin" >> "$GITHUB_PATH"
+      - name: Build, rebuild from the lock, and independently verify
+        run: |
+          mkdir -p "$RUNNER_TEMP/crc24"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/crc24"
+          cd "$RUNNER_TEMP/crc24"
+          kamotsu build --release
+          kamotsu build --release --locked
+          kamotsu verify target/release/crc24.ofuda target/release/crc24
+          tar -czf "$RUNNER_TEMP/crc24-0.1.0-kamotsu.tar.gz" Kamotsu.lock -C target/release crc24 crc24.ofuda crc24.evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verified-crc24
+          path: ${{ runner.temp }}/crc24-0.1.0-kamotsu.tar.gz

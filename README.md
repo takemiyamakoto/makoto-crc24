@@ -1,6 +1,6 @@
 # CRC-24/OPENPGP for Makoto
 
-Compute a 24-bit OpenPGP checksum in one call or across successive chunks. This Kamotsu source library ports the byte-oriented API of Sebastian Gesemann’s Rust crate `crc24` 0.1.6. The implementation, including all eight lookup tables, is Makoto. It has no runtime dependencies or capability grants. [Rust crate](https://crates.io/crates/crc24/0.1.6) · [OpenPGP checksum specification](https://www.rfc-editor.org/rfc/rfc4880#section-6.1)
+Compute a 24-bit OpenPGP checksum in one call or across successive chunks. This Kamotsu source library ports the byte-oriented API of Sebastian Gesemann’s Rust crate `crc24` 0.1.6. The implementation, including the lookup tables, is Makoto. It has no runtime dependencies or capability grants. [Rust crate](https://crates.io/crates/crc24/0.1.6) · [OpenPGP checksum specification](https://www.rfc-editor.org/rfc/rfc4880#section-6.1)
 
 ## Use
 
@@ -39,7 +39,7 @@ The checksum of the nine ASCII digits is `0x21cf02`. The empty input yields `0xb
 | `hasher.write(bytes)` | `state = crc24::update(state, &bytes)` |
 | `hasher.finish()` | `crc24::finish(state)` returns the checksum as a `u64` |
 
-Each eight-byte block advances the CRC with eight independent table lookups. An optional four-byte step and a byte-at-a-time loop handle the remainder. One-shot inputs shorter than eight bytes use direct table lookups seeded with the OpenPGP initial remainder. The table generator derives the entries from the OpenPGP polynomial `0x864cfb`. Check the committed values with `python3 tools/generate_tables.py --check`.
+Each eight-byte block advances the CRC with eight independent table lookups. An optional four-byte step and a byte-at-a-time loop handle the remainder. One-shot inputs shorter than eight bytes use direct table lookups. A 1 KiB table incorporates the OpenPGP seed for one- and two-byte inputs. The table generator derives the entries from the OpenPGP polynomial `0x864cfb`. Check the committed values with `python3 tools/generate_tables.py --check`.
 
 ## Test and benchmark
 
