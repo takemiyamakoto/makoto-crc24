@@ -1,0 +1,35 @@
+/// Initialize a resumed checksum with the low 24 bits of the supplied word.
+pub fn init(seed: u32) -> u32
+    ensures result == seed as int % 16777216;
+
+/// OpenPGP's initial remainder before processing any input bytes.
+pub fn new() -> u32
+    ensures result == 0xb704ce;
+
+/// Return the 24-bit digest widened to an unsigned 64-bit integer.
+pub fn finish(state: u32) -> u64
+    ensures result == state as int % 16777216;
+
+/// Extend a remainder by the input bytes. An empty write preserves the low 24 bits.
+pub fn update(state: u32, input: &[u8]) -> u32
+    ensures result < 16777216
+    ensures input.len() == 0 ==> result == state as int % 16777216;
+
+/// Return the CRC-24/OPENPGP checksum of the entire byte slice.
+pub fn hash_raw(input: &[u8]) -> u32
+    ensures result < 16777216
+    ensures input.len() == 0 ==> result == 0xb704ce;
+
+example init(0xab123456) == 0x123456;
+example init(0xab123456) != 0xab123456;
+example new() == 0xb704ce;
+example new() != 0;
+example finish(0xddffffff) == 0xffffff;
+example finish(0xddffffff) != 0xddffffff;
+example update(0xab123456, []) == 0x123456;
+example update(0xab123456, []) != 0;
+example hash_raw([]) == 0xb704ce;
+example hash_raw([]) != 0;
+
+// OpenPGP check string "123456789", as ASCII bytes.
+example hash_raw([49, 50, 51, 52, 53, 54, 55, 56, 57]) == 0x21cf02;

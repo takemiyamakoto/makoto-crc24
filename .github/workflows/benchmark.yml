@@ -1,0 +1,33 @@
+name: Compare CRC-24
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Kamotsu 0.1.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=makoto-x86_64-unknown-linux-musl.tar.gz
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://makoto-lang-org.vercel.app/dist/v0.1.0/$archive" -o "$archive"
+          echo "e5dd11dd58de925d131b16aa2b157b0b38df7ac31963fc86c78cc59961a3468b  $archive" | sha256sum -c -
+          mkdir makoto
+          tar -xzf "$archive" -C makoto
+          echo "$PWD/makoto/bin" >> "$GITHUB_PATH"
+      - name: Test and measure
+        run: |
+          kamotsu fmt --check
+          python3 tools/generate_tables.py --check
+          python3 benchmark/compare.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: linux-x86_64-samples
+          path: target/benchmark/
+          if-no-files-found: warn
