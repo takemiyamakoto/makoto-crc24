@@ -101,15 +101,18 @@ def main():
         case = row["mode"], int(row["bytes"]), int(row["chunk"])
         groups.setdefault(case, []).append(row)
     failed = []
+    intel = "intel" in specs.get("cpu", "").casefold()
     for (mode, size, chunk), rows in groups.items():
         ratios = [int(row["rust_wall_ns"]) / int(row["makoto_wall_ns"]) for row in rows]
         wins = sum(r > 1.0 for r in ratios)
         print(f"{mode:6} {size:8} bytes  chunk {chunk:4}  {median(ratios):6.2f}x  wins {wins}/{len(rows)}")
         cpu = [int(row["rust_cpu_ns"]) / int(row["makoto_cpu_ns"]) for row in rows]
-        if size >= 64 and (median(ratios) <= 1 or median(cpu) <= 1 or wins < 0.75 * len(rows)):
+        # The Intel short-message regression check uses the same rule as throughput.
+        required = size >= 64 or (intel and (size == 0 or size >= 3))
+        if required and (median(ratios) <= 1 or median(cpu) <= 1 or wins < 0.75 * len(rows)):
             failed.append((mode, size, chunk))
     if failed:
-        raise SystemExit(f"Throughput gate failed for {failed}")
+        raise SystemExit(f"Performance check failed for {failed}")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
--- The direct fold is reached only after ruling out slices shorter than three.
--- @goal crc24::hash_raw#s136.postcondition.2 sha256:3b441fc5bb78506bcb68a1c06b9777325bddbf4fc469a1bdd264a89cea5dddf1
+-- The direct fold is reached only after testing for an empty slice.
+
+-- @goal crc24::hash_raw#s143.postcondition.2 sha256:1af276f498e822cb2e8f8c060ec8aa2c90e2addff1ed0622e1c60bdb78106843
 intros
 expose_names
 have empty : Makoto.Seq.len x0_input = 0 := by assumption
-have small : t0_0 < 3 := by rw [h2, empty]; decide
-exact Bool.noConfusion (h5.symm.trans (h4.trans (decide_eq_true small)))
+have zero : t0_0 = 0 := h2.trans empty
+exact Bool.noConfusion (h5.symm.trans (h4.trans (decide_eq_true zero)))

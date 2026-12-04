@@ -33,6 +33,7 @@ jobs:
           zstd -dc "$lean" | tar -xf - --strip-components 1 -C "$lean_dir"
           echo "$lean_dir/bin" >> "$GITHUB_PATH"
       - name: Build, rebuild from the lock, and independently verify
+        id: release
         run: |
           mkdir -p "$RUNNER_TEMP/crc24"
           git archive HEAD | tar -xf - -C "$RUNNER_TEMP/crc24"
@@ -40,8 +41,12 @@ jobs:
           kamotsu build --release
           kamotsu build --release --locked
           kamotsu verify target/release/crc24.ofuda target/release/crc24
-          tar -czf "$RUNNER_TEMP/crc24-0.1.0-kamotsu.tar.gz" Kamotsu.lock -C target/release crc24 crc24.ofuda crc24.evidence
+          version=$(jq -er '.package.version' target/release/crc24.ofuda)
+          archive="crc24-$version-kamotsu.tar.gz"
+          tar -czf "$RUNNER_TEMP/$archive" Kamotsu.lock -C target/release crc24 crc24.ofuda crc24.evidence
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: verified-crc24
-          path: ${{ runner.temp }}/crc24-0.1.0-kamotsu.tar.gz
+          path: ${{ runner.temp }}/${{ steps.release.outputs.archive }}
+          if-no-files-found: error
