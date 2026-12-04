@@ -1,0 +1,681 @@
+{
+  "pilot_clang_port_hash_address_and_instruction_sha256": {
+    "47410684738/1": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ],
+    "47410684738/2": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ],
+    "47410684738/3": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ],
+    "47410684738/4": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ],
+    "47410684738/5": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ],
+    "47410684738/6": [
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd",
+      "437f770a31151e9848b59a5884a38060dbcbe73295d956552623329bba2729bd"
+    ]
+  },
+  "recipe_sha256": {
+    "benchmark/src/main.rs": "5815e5a1adc193859582bc68e638947c84f12e1e324c28bb77b52dce8b08dab3",
+    "benchmark/bridge.c": "61da867a0a08e606e3228eca28a744f22666f760591292dadebd1514653c9ae6",
+    "benchmark/Cargo.lock": "0602134563751aefa0a1b81bdaddd6e79b4613dfbc917fe4cd0c8a45c978c2fb",
+    "benchmark/Cargo.toml": "1b54475f0ee950cc9929ea40172b7088b143f0cc8e34d39012084ebd0e0a9782"
+  },
+  "source_sha256_by_commit": {
+    "fdd2ed19d51be5d4b94c41f06ec812c71239a0a1": {
+      "crc24.mkt": "b8319b7b81b4e5ca2ba5128a1bc4982bfc903138f22d359bdeb7585a5200f9d2",
+      "crc24.spec.mkt": "fd431e7a4d2ecb4487f67abd1aa2c543e84d097f5a5fdcbf11662ed6bbcf162b"
+    },
+    "903bac6a036dd5711b57e4b29787606ed544c961": {
+      "crc24.mkt": "b8319b7b81b4e5ca2ba5128a1bc4982bfc903138f22d359bdeb7585a5200f9d2",
+      "crc24.spec.mkt": "fd431e7a4d2ecb4487f67abd1aa2c543e84d097f5a5fdcbf11662ed6bbcf162b"
+    }
+  },
+  "build_and_time_block_sha256": "fd58821df786f194eb96112e41f04e586d1a9dabb179abc392700e390f222b8f",
+  "compare_py_sha256_by_commit": {
+    "fdd2ed19d51be5d4b94c41f06ec812c71239a0a1": "a753998631bd883f2dc0fa8d689fce48aa68e3565a0658693d171ea7a101819a",
+    "903bac6a036dd5711b57e4b29787606ed544c961": "e932bb13fc1ae1906957d4af35b62c5d33e961d7343c9d84941a3f343370ae39"
+  },
+  "phase_source_digests_match": true,
+  "generated_c_sha256": {
+    "pilot/47410684738/static": "d83fe287f34d614bb2a707f647bf19d642b6d4072ae9cf98ca5cff46f95cade8",
+    "pilot/47410684738/stock": "586abb5148b8f949957c0f0d1a6c734339ef0dfef01a9d361c763919099f117b",
+    "production/47411701823/static": "d83fe287f34d614bb2a707f647bf19d642b6d4072ae9cf98ca5cff46f95cade8",
+    "holdout/47411857943/static": "d83fe287f34d614bb2a707f647bf19d642b6d4072ae9cf98ca5cff46f95cade8"
+  },
+  "makotoc_sha256": {
+    "pilot/47410684738/static": [
+      "253b840eee84f8ec6d5d270a3b0d54cecaf7fb6877fe6a50423e9af641420d12"
+    ],
+    "pilot/47410684738/stock": [
+      "96090b5ee5ba4d235515758f6f2edba3bbc5cf9656390c0ddc118e5eb75a7689"
+    ],
+    "production/47411701823/static": [
+      "6b85e8a72079477a76f92b93367fd52a67b34569dcba87583b216027be2d9c05"
+    ],
+    "holdout/47411857943/static": [
+      "6b85e8a72079477a76f92b93367fd52a67b34569dcba87583b216027be2d9c05"
+    ]
+  },
+  "source_commits": {
+    "47410684738": "903bac6a036dd5711b57e4b29787606ed544c961",
+    "47411701823": "fdd2ed19d51be5d4b94c41f06ec812c71239a0a1",
+    "47411857943": "fdd2ed19d51be5d4b94c41f06ec812c71239a0a1"
+  },
+  "workflow_commits": {
+    "47410684738": "903bac6a036dd5711b57e4b29787606ed544c961",
+    "47411701823": "fdd2ed19d51be5d4b94c41f06ec812c71239a0a1",
+    "47411857943": "5a19c4bf6a12835fff2224d204a3e009ea392450"
+  },
+  "holdout_inventory": [
+    {
+      "slot": 1,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-1"
+    },
+    {
+      "slot": 2,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-2"
+    },
+    {
+      "slot": 3,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-3"
+    },
+    {
+      "slot": 4,
+      "model": "AMD EPYC 9V45 96-Core Processor",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-4"
+    },
+    {
+      "slot": 5,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-5"
+    },
+    {
+      "slot": 6,
+      "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "matches": true,
+      "archive_directory": "holdout/47411857943/cpu-6"
+    },
+    {
+      "slot": 7,
+      "model": "AMD EPYC 7763 64-Core Processor",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-7"
+    },
+    {
+      "slot": 8,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-8"
+    },
+    {
+      "slot": 9,
+      "model": "AMD EPYC 9V74 80-Core Processor",
+      "matches": true,
+      "archive_directory": "holdout/47411857943/cpu-9"
+    },
+    {
+      "slot": 10,
+      "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "matches": true,
+      "archive_directory": "holdout/47411857943/cpu-10"
+    },
+    {
+      "slot": 11,
+      "model": "AMD EPYC 7763 64-Core Processor",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-11"
+    },
+    {
+      "slot": 12,
+      "model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-12"
+    },
+    {
+      "slot": 13,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-13"
+    },
+    {
+      "slot": 14,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-14"
+    },
+    {
+      "slot": 15,
+      "model": "AMD EPYC 7763 64-Core Processor",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-15"
+    },
+    {
+      "slot": 16,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "matches": false,
+      "archive_directory": "holdout/47411857943/cpu-16"
+    }
+  ],
+  "compiler": {
+    "pilot_stock": "7e2905821f6af0ba46633fea22c5ebf2e22b13fa4cef04b62c4cbd1e562bfb49",
+    "pilot_patch_sha256": "22a195559238e418066eed4dcf2239cb0475ae35a8b2bb4c6b9c4652ff7b642c",
+    "release": "ac7156fb1e8f80d716e2ca5cac5ee4b8f2660b4555659c154eca5c96e9069fb1"
+  },
+  "measurements": [
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 1,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-1/static-clang",
+      "sha256": {
+        "samples.csv": "f26e96d0231b20354f4b585b7f44e31b4120c51c856da857f02597fecb3757af",
+        "environment.json": "6c816ae51dbcdfeea9de39a64128241ffd2bf2514d778dd9d89349c044b2cc53",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 1,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-1/static-gcc",
+      "sha256": {
+        "samples.csv": "3b5f2141ef6c618992325c86d87ec5f120f6264a705d5cbda2952fb65add0850",
+        "environment.json": "5096203dd176e1e41b8a44f13f5687c5db9481d2f370cc38177bed0c40c42510",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 1,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-1/stock-clang",
+      "sha256": {
+        "samples.csv": "231de3ea827107d1a750c74a16680210623f98091d772fd872fcf5767d48b1e4",
+        "environment.json": "2c351092b6738c72b377fd5d479fb8b4aa1750befe1cf15bd86ed56d37888516",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 1,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-1/stock-gcc",
+      "sha256": {
+        "samples.csv": "4c87fd383111a02f8c6b990959cbbfc485e54a2ba844d97c63728f5ad56e9d5e",
+        "environment.json": "e5b02cbb81035773fe87ab992d69745c9cf15a123f2f244d3887171e4130d0e4",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 2,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-2/static-clang",
+      "sha256": {
+        "samples.csv": "8432e9dc90ab591d8e42c6ed6e9a58bb22cf73ab32e7438d38a24aa8f551839d",
+        "environment.json": "f8627323be249e9679163afc1f073d6d40da7cfb06fed1537f91d2a9dd3d6004",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 2,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-2/static-gcc",
+      "sha256": {
+        "samples.csv": "4e3d8b86d34087dfabb3e3663ce51872a0ab63a340e099f408730e8fb524e140",
+        "environment.json": "fb8b37a7969c0eba1e5984a1801fe4a786d459a75a8631842036e55f47c0e8c9",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 2,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-2/stock-clang",
+      "sha256": {
+        "samples.csv": "0c08fd8cb799ca789a674b2386032dc5c505ba59b1ff1373d4a068757a4dce77",
+        "environment.json": "5fac5192b1f56c4801cc855e672cdca4b9837897fad01d47a14500c9679585d2",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 2,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-2/stock-gcc",
+      "sha256": {
+        "samples.csv": "609c698223e2c9d23fe20f080b77c73f40bcd59fce157a52cbc4f9d04d2f908b",
+        "environment.json": "8e127b7416d4f7a9c16ce8d186571b4e1d0b96bfc14aee453d08cfcb460ebc95",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 3,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-3/static-clang",
+      "sha256": {
+        "samples.csv": "3dfbdee698f6eba5a891e23f4dc6a5bde169f809b84443d50a1362421bc6f644",
+        "environment.json": "02177ac9a033a684a569a430f8bfceca418c685797b0fb326f303b6e6c2aab96",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 3,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-3/static-gcc",
+      "sha256": {
+        "samples.csv": "1b09ae76523e1d379dc43a975564c9d354fe6cb9a5cd51a0b5182fb24d0edab8",
+        "environment.json": "816b07977b8a380be0ca3178e965c522625b90aa0791050c3baba28b8acf4afd",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 3,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-3/stock-clang",
+      "sha256": {
+        "samples.csv": "544581bd58c0862c463bc46897cfa2c474049556414270c9742603fabd09e164",
+        "environment.json": "345985b7e632f09ac855c52607d82632312bceabd8796900125eb696655f94c3",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 3,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-3/stock-gcc",
+      "sha256": {
+        "samples.csv": "c63069716d89e31630a0b2d0fee87668100b9b42fd0b34db9da1fbb66ceb31b6",
+        "environment.json": "bf457fa73d9e7572a3adcadf8856dfb22681ee5c4a50f28692a4630e6c45b005",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 4,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-4/static-clang",
+      "sha256": {
+        "samples.csv": "8afe33d85be5367afebfe10a6181765de5b644f44c61884aceb80736f9060d3d",
+        "environment.json": "5d9db10eadcf80b0ec0f4a9c0a91154516e4458fc5f97f614a086cf95f9da86e",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 4,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-4/static-gcc",
+      "sha256": {
+        "samples.csv": "0dd238b3b61fe98fd2f947475c85af4b834f5de764192059b1ab2f327b374b2e",
+        "environment.json": "50d2821dfa94529a5bc48479fe7ece01f344062f418d347571cd192cd0660995",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 4,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-4/stock-clang",
+      "sha256": {
+        "samples.csv": "c55e9bea3d39ba642e5d34d9930ba90fd5564e62fed69202cb65dd9dad4cb64a",
+        "environment.json": "91b7677e9f62dc2e0924b67a069a656da93e88828157f5c815dd2b1e99c93484",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 4,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-4/stock-gcc",
+      "sha256": {
+        "samples.csv": "ddae4f2027dbc7997bddc742ea77126f457e643691479bddd61280328900b8d8",
+        "environment.json": "1691497429556a972dc4b9e0f507e65f8f133f90e41d44e88fd4bdf891af5e7c",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 5,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-5/static-clang",
+      "sha256": {
+        "samples.csv": "6f02df012a8666ce6506a06166d090b3964857f2b3c9e2497e43452e13566fed",
+        "environment.json": "795a0b01d57cb3fd1f2488cd995a4945c734d6c0e416d79cc6a4baea264feb23",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 5,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-5/static-gcc",
+      "sha256": {
+        "samples.csv": "5e17448d859038bd19f8a0006720c7c83fce57af5dc56d1fbbf21813a18b4c1a",
+        "environment.json": "39a5a455c03d2797053e6d36751ea6b69bbf598713085cbf1c8de6398573d6de",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 5,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-5/stock-clang",
+      "sha256": {
+        "samples.csv": "156c0de0c5b8c75909f461a55acc47e94c69266cab4125cff9de925575330d8b",
+        "environment.json": "16f34aa902be34fb4a50db7b5a82ac25cacd6fc67dc3f97de1a90befdaa01191",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 5,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-5/stock-gcc",
+      "sha256": {
+        "samples.csv": "e64ebf114cb5254abd4efc4819711f44b9596b9cbc76eefe692e4c8ddd2f3d48",
+        "environment.json": "bac82bc16a14cb475ff47b51e4b4375cdebbc13cc6b48d4e007762aad914e920",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 6,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "pilot/47410684738/slot-6/static-clang",
+      "sha256": {
+        "samples.csv": "b3abd3d86d4432068761b12f6d69abe9dd180d6c109c258c164774a94bae0e7d",
+        "environment.json": "300ca996e07fb7978dbc2e216a273f90a090e4d8d9e20e79a88d1c7d8608cb4a",
+        "makoto.asm": "8d4e2a55f525652741bc117a7871ad6e6d7db66a55a8f4c118cbc33ee7c018d3"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 6,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "pilot/47410684738/slot-6/static-gcc",
+      "sha256": {
+        "samples.csv": "3fdf00a415146032228f78752320a72d51d2f8ff4ffb5a0512a561087fa8a38c",
+        "environment.json": "a8501da0c1042edeeb615b6667e61afb9725b47d17dce2cc464210ee6951ff4f",
+        "makoto.asm": "6648d96c85546e85e6dd88d85465e521edc19368b9dacdf2c67320fbbd8664d2"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 6,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "stock-clang",
+      "archive_directory": "pilot/47410684738/slot-6/stock-clang",
+      "sha256": {
+        "samples.csv": "2a9d17ba41171b0dcb74d9f6597395dbcbeca780f7c2680542039a7363d86f6b",
+        "environment.json": "a20f3cd66f6f78f9e13d58f4182852f215dae362d4388734717f92dfee4bca25",
+        "makoto.asm": "54495b3b8c88bc7f3bb6a6a95b88a8b72baff9df6742785427498d601a7c0838"
+      }
+    },
+    {
+      "phase": "pilot",
+      "run": "47410684738",
+      "slot": 6,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "stock-gcc",
+      "archive_directory": "pilot/47410684738/slot-6/stock-gcc",
+      "sha256": {
+        "samples.csv": "3ffc513e5cac2ea0529e9d27ff24d185598b59f6154739d2fbdf41f70daa1131",
+        "environment.json": "a41c2e3d07f540e07e6dbadd34ef815e36c267e439fe71ccdf306709694b3bf5",
+        "makoto.asm": "31c2fe16a0d71211563dfca889f2ff92fb93bca426070475680ce331e92a342d"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 1,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-clang",
+      "archive_directory": "production/47411701823/slot-1/static-clang",
+      "sha256": {
+        "samples.csv": "8316e437ec36d313338751d40097d0456762b14ffb863b800bc447316bbba5b7",
+        "environment.json": "d8db271fea9068c78da00bab52b6452ae8ece6c2261869de98c50fefa4f09a25",
+        "summary.csv": "fe282672318bf07ab2fdee8bcfd64f3fdda361864bde32220601072d1b91b4a9"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 1,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-gcc",
+      "archive_directory": "production/47411701823/slot-1/static-gcc",
+      "sha256": {
+        "samples.csv": "67446bafcc5ec0393f2e7ec0d1689ab4e0f643d41f7f7b4635caaac349f74cde",
+        "environment.json": "36c0b144ab6c300565a0a2430ab56b1a4227880a82e2bbe54ab2a1b275f56567",
+        "summary.csv": "59e686b8710452c55c9b597afa506a42360839afc954c2fcd87f3f25fc0f6eb6"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 2,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "production/47411701823/slot-2/static-clang",
+      "sha256": {
+        "samples.csv": "a56bfef2cc5d5d2d44782647a81677de2cb8cbd11c280f493efc8f1076411f93",
+        "environment.json": "603b5fef5808d4dee1e6a53a28df24b2ace44d3ea1329160ab44c61e950cbbb0",
+        "summary.csv": "9d8a553850ff408c3e089593aacec917ff6203504516df19d41403c2f125f39d"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 2,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "production/47411701823/slot-2/static-gcc",
+      "sha256": {
+        "samples.csv": "6492731089c8571b0e007465de2f2314c95f1a24230008431ea9d5d0e2c9d953",
+        "environment.json": "8a5cfdb396f05079c7173e40d41ccf27489212e53111a01d2cb81bb1ec86dbc2",
+        "summary.csv": "5b6912e6b4f0555f1d8403f4f9a716364688c61b98b1099997feed9e5c3c3ac4"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 3,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-clang",
+      "archive_directory": "production/47411701823/slot-3/static-clang",
+      "sha256": {
+        "samples.csv": "ea7ca48908aebe6af17aed6a3f7f626ebe5f5da5fc5fd4b7c9e928efbdcc95c2",
+        "environment.json": "57892079d64e0edda3581737e3b424bf7ed74bf1d84ea86838e32258edc7f053",
+        "summary.csv": "438c3585c950af678c5c696a4e3dd3a39a0c8164488854e9f18034a4d70c3f7a"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 3,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-gcc",
+      "archive_directory": "production/47411701823/slot-3/static-gcc",
+      "sha256": {
+        "samples.csv": "46f0554128dd56110d1e72ec90c2fbde9ec8ee1ffb5c04a74f7ccb489480975d",
+        "environment.json": "6aeb06c59043f58d1b84f776849ac1aa8761cf35844d333f2f5dd90a7380f6f7",
+        "summary.csv": "4446ec04d0c276a428853173bbbe74a0a876fc9200b2967ac44d367ef4650095"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 4,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-clang",
+      "archive_directory": "production/47411701823/slot-4/static-clang",
+      "sha256": {
+        "samples.csv": "5c88c3c668667dd776c8995608352283c95c2c432b9b6db2939bcb1f90feaa42",
+        "environment.json": "51fb27b443e253d6c76da7520bd26f966f53f8032dd5b1b7610869a79e8623c3",
+        "summary.csv": "197c58f066a21a776626a2470889d2f86bfb7fb751c01b4b3988afe32f5fe077"
+      }
+    },
+    {
+      "phase": "production",
+      "run": "47411701823",
+      "slot": 4,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "group": "static-gcc",
+      "archive_directory": "production/47411701823/slot-4/static-gcc",
+      "sha256": {
+        "samples.csv": "f4779359c6f8df6c0711c5dbde25e4a633f9314eb317aa460ac337874307218c",
+        "environment.json": "340942890ae2ab05f739769e312f8314a253c5a7ef43ee6e99d9708ff862fe2c",
+        "summary.csv": "a954c633019bdd3843e4877dc3eaf962cfae64792bd5418086ed3166cbdddbf6"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 6,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-clang",
+      "archive_directory": "holdout/47411857943/slot-6/static-clang",
+      "sha256": {
+        "samples.csv": "ba2f026c0181a0da4628adfa359a5d2b4928405bc8e8135dcd4ce9ef0cafb700",
+        "environment.json": "2c025d1fd14550a9fef63392203318724eaf73fb276cc09c41c59024ea66d390",
+        "summary.csv": "f851fdafd0b18fde2f41fb36f8258648724bdb3e516deb4d06ea8bfa917cf36d"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 6,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-gcc",
+      "archive_directory": "holdout/47411857943/slot-6/static-gcc",
+      "sha256": {
+        "samples.csv": "b93057c0272ffbd9aad6dda56056f2ce6ab82a08aaeefc0b158b329e8e4d31cb",
+        "environment.json": "3f44d90c67baeb2a4660346f0257bbd8158fee85e39e0dad73064b7d25f03873",
+        "summary.csv": "cb02989516b62844e5150397ffac1d85414cbbb0bdfa7b586d1a07457793e66f"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 9,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "static-clang",
+      "archive_directory": "holdout/47411857943/slot-9/static-clang",
+      "sha256": {
+        "samples.csv": "0899d172adb6dd41b285e04ced214407ce75d6630001daa0606a9b95d7b5a913",
+        "environment.json": "a68bb243e6a74ed59be64b88949f537dbf6475a51fd764cdf13bc7eb5a694514",
+        "summary.csv": "3335322bdf927b35131a5adfd67ef4defcd38814d47a1c2b09743ce46fb7ac8d"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 9,
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "group": "static-gcc",
+      "archive_directory": "holdout/47411857943/slot-9/static-gcc",
+      "sha256": {
+        "samples.csv": "1f7d420805cb991c9447b7f39335f28fe1b674a3ff05cd14252708ffefc7e200",
+        "environment.json": "84c4e150f4b53459874ef0418389e83fa06474bc66eb0608d89c0212d00be3a8",
+        "summary.csv": "78ffa9f8daec05708a63ceba74ea8153ff44f1af7240acfb46544580f1f331d2"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 10,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-clang",
+      "archive_directory": "holdout/47411857943/slot-10/static-clang",
+      "sha256": {
+        "samples.csv": "0b49f512764ac309df6af56f91e32f97e65f7448d3fd3304839b285bf1797493",
+        "environment.json": "2a440ae35856c6f96ab34ccdf70644fd636bfd0e8c95c6d8a4510ca498371735",
+        "summary.csv": "8ffde338eb8b8b4120088401d7161fc820719a044a68029fee479f855f6a37af"
+      }
+    },
+    {
+      "phase": "holdout",
+      "run": "47411857943",
+      "slot": 10,
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "group": "static-gcc",
+      "archive_directory": "holdout/47411857943/slot-10/static-gcc",
+      "sha256": {
+        "samples.csv": "f304a31fc0ddd48c57c86d5b7009f3250dc8e4698bdaa052e131b2fd5129fa55",
+        "environment.json": "41f4d93a625f4816ef4da3b2c105aab14d6ddc0ead4b398d8e16f535eb600e7a",
+        "summary.csv": "24670751eda8138a4c36113daf61f37b2d19eb67e7d98c419671ccbccd2a967b"
+      }
+    }
+  ],
+  "archive_sha256": "35e976f733198329c069c2818b68c244a6cd81e601e81a0369f40604ed0c3fd4",
+  "summary_sha256": "dfa236d0f03ed5fbdb107ce838ea5b3af64860e6cee33ff751f5f43384c140a7"
+}

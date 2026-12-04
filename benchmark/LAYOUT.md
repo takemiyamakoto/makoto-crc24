@@ -33,13 +33,14 @@ For each layout and clock, take the median of the eight individual Rust-time/Mak
 
 ## Reproduce or verify
 
-From this checkout on any machine with Python 3.10 or later, verify the raw archive, release inputs, fixed addresses, common caller, checksum accumulators and the published CSV.
+The verifier checks the source hashes of the v0.1.1 study, including its package manifest. Use the recorded study checkout with Python 3.10 or later to verify the archive, fixed addresses, caller, checksum accumulators and summary.
 
 ```sh
-python3 benchmark/verify_layout.py
+git worktree add --detach target/placement-study 08036f19a744fb37c4088d1d7f5d106fedcac392
+(cd target/placement-study && python3 benchmark/verify_layout.py)
 ```
 
-To collect new timings on x86-64 Linux, build the pinned Makoto compiler as described in the README. Use Cargo, Clang and GNU binutils with a new output directory outside the checkout. The six captured jobs used Ubuntu Clang 18.1.3 and rustc 1.100.1. The command writes `all.csv`, `summary.csv`, the environment and the disassembly for all 16 layouts. [Pinned compiler and build instructions](../README.md#test-and-benchmark)
+To collect new timings on x86-64 Linux, build the pinned Makoto compiler as described in the README. Use Cargo, Clang and GNU binutils with a new output directory outside the checkout. The six captured jobs used Ubuntu Clang 18.1.3 and rustc 1.100.1. The command writes `all.csv`, `summary.csv`, the environment and the disassembly for all 16 layouts. [v0.1.1 compiler and build instructions](https://github.com/takemiyamakoto/makoto-crc24/blob/v0.1.1/README.md#test-and-benchmark)
 
 ```sh
 work=$(mktemp -d)
