@@ -59,7 +59,7 @@ kamotsu test --native
 python3 benchmark/compare.py --samples 32
 ```
 
-The differential test compares the compiled Makoto functions with both the pinned Rust crate and a separate bit-at-a-time implementation. It covers every one- and two-byte message, split writes, custom seeds, unaligned buffers, all block tails and larger patterned inputs. The benchmark uses the same preallocated messages and a common timing harness. [Full results and raw samples](benchmark/RESULTS.md) · [Benchmark driver](benchmark/compare.py)
+The differential test compares the compiled Makoto functions with both the pinned Rust crate and a separate bit-at-a-time implementation. It covers every one- and two-byte message, split writes, custom seeds, unaligned buffers, all block tails and larger patterned inputs. The benchmark uses the same preallocated messages and a common timing harness. [Full results and raw samples](benchmark/RESULTS.md) · [Benchmark driver](benchmark/compare.py) · [Code-placement control](benchmark/LAYOUT.md)
 
 ## Verify the release
 
