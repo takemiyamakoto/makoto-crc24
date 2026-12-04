@@ -33,3 +33,7 @@ example hash_raw([]) != 0;
 
 // OpenPGP check string "123456789", as ASCII bytes.
 example hash_raw([49, 50, 51, 52, 53, 54, 55, 56, 57]) == 0x21cf02;
+
+// The public digest removes the low padding byte from this remainder.
+fn raw_aligned(input: &[u8]) -> u32
+    ensures input.len() == 0 ==> result == 0xb704ce00;
